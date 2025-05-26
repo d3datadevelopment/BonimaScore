@@ -154,4 +154,6 @@ $aLang = [
     'D3_BONIMASCORE_EXCLUDEGROUPFROMTREATMENT'     => 'the scores of all clients in this group are not treated',
     'D3_BONIMASCORE_ADMIN_HLOPTIONNOTACTIVE'       => '(option not active)',
     'D3_BONIMASCORE_PAYMENTS_PLEASE_CHOOSE'        => 'Please choose',
+
+    'D3_BONIMASCORE_PAYMENTS_FURTHERRESTRICTIONS'  => 'The installed Boniversum module can also restrict the availability of payment methods.',
 ];

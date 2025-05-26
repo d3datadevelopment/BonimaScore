@@ -2,6 +2,12 @@
 title: Changelog
 ---
 
+## unreleased
+## 4.1.2.0 - 2025-05-26
+### Added
+- installierbar in OXID 6.5.x (CE 6.14)
+- zeigt Hinweis auf der Zahlungsartenkonfigurationsseite über mögliche weitere Einschränkungen durch das installierte Modul
+
 ## 4.1.1.0 - 2023-01-03
 ### Added
 - installierbar in OXID 6.5.x (CE 6.12 + 6.13)

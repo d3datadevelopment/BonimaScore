@@ -3,7 +3,7 @@ title: Systemanforderungen
 ---
 
 * PHP Version
-    * 7.3.x bis 8.1.x
+    * 7.3 bis 8.x
 * PHP Decoder
     * installierter ionCube Loader (PHP bis 7.4) *oder*
     * installierter SourceGuardian Loader (PHP ab 8.0)
@@ -13,10 +13,8 @@ title: Systemanforderungen
     * OXID eShop Enterprise Edition (EE)
     * OXID eShop B2B Edition
 * Shopversionen
-    * OXID eShop in Compilation Version 
-        * 6.3.x
-        * 6.4.x
-        * 6.5.x
+    * OXID eShop in Compilation Version
+        * 6.3.x bis 6.5.1
 * Themes
     * flow
     * wave
