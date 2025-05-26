@@ -29,6 +29,7 @@ use OxidEsales\Eshop\Core\Exception\DatabaseConnectionException;
 use OxidEsales\Eshop\Core\Exception\DatabaseErrorException;
 use OxidEsales\Eshop\Core\Exception\StandardException;
 use OxidEsales\EshopCommunity\Core\DatabaseProvider;
+use ReflectionException;
 
 /**
  * Class d3_extsearch_update
@@ -37,14 +38,14 @@ class d3bonimascore_update extends d3install_updatebase
 {
     public $sModKey = 'd3bonimascore';
     public $sModName = 'BonimaScore';
-    public $sModVersion = '4.0.1.0';
-    public $sModRevision = '4010';
-    public $sBaseConf = 'AHDv2==UmEwOEI3Y29WTlpBZWlCdTRnYWtvN2Nxd1NGaHpzS1ZoWWlRbWY1aVZQTFZKZk1adHA1c2hub
-WJudDVpYjRPNDl0MnR1R29VbE5LSmQvSFE2VTljenA3VXZRN2pRUUtOV1NsMHlUN1FVanExQTVWZ3l6W
-HB2S1pCTkwwc3RQSW5iWTVHZFpJVktFTDRCb2oyaDB6REkrcFFKK0kxcXB5eUY3OGFaR0hOdC92TmVvc
-G9JTTQySEp1ZHpHYWR3QktmQnFzT2FBaGMzU0lWelNLa3VLemZDU0NBZTJpeG9LT0M1NnRDS0NpUHNnb
-XpQQjVGUFZzSVY5aUlsQUVIU0hFZ1dqVnZQYm9mUHd4OVQ2RXoyUk5VZDRqTGVHZFYvSU4yREVqa0s2T
-UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
+    public $sModVersion = '4.1.2.0';
+    public $sModRevision = '4120';
+    public $sBaseConf = 'tVfv2==aWErUWlFZ1JYWGdUV3JZNmtDVmgxNmhhRllVeitVRjUvdEZKejdpd0hLY1NzRTZRM3YySDVab
+2hWZXUwOVk4NWU4UVRKQUoxcnpQZCtTSkUwVTlPZklTS0IwWXZ3TDN0SmxhRTB4Q0hncWUyUlBFaDB1N
+zV5QzdCSGNTZk5UdGw5WlFuVytsMkhPSEJCNXNpd0NmZG1keUJWWjdnMm5udXFEakdMUEJaNWZuVzh0b
+UhTSzJ2NWo4azdiQzR3U1IvZzAxc00vK2JTdDBjdG5NVWRSMlQ4ZFVTNGQyTVB6U2dEZElLcDI0d2ZWM
+FhPVHg4MktOL0pHalpVNy9xUm55YjdnSlJYdTduMkl3c1d5c0IzZmVZMVkvSlRiVk9RY1BHd1hpcEdrd
+lJVV1ZJMjdxUFE4c3MvZjU2MENWaE9GWE9pZ0V5a0dySGZyeFpwVHJEeHdEeWRBPT0=';
     public $sRequirements = '';
     public $sBaseValue = 'TyUzQTglM0ElMjJzdGRDbGFzcyUyMiUzQTYlM0ElN0JzJTNBMzMlM0ElMjJkM19jZmdfbW9kX19zRDNCb25pbWFTY29yZUNvdW50cnklMjIlM0JzJTNBMjYlM0ElMjJhN2M0MGY2MzFmYzkyMDY4Ny4yMDE3OTk4NCUyMiUzQnMlM0EzMiUzQSUyMmQzX2NmZ19tb2RfX3NEM0JvbmltYVNjb3JlUHJvZElkJTIyJTNCcyUzQTAlM0ElMjIlMjIlM0JzJTNBMzklM0ElMjJkM19jZmdfbW9kX19zRDNCb25pbWFTY29yZVBvc3RDaGVja1RleHQlMjIlM0JzJTNBMzAlM0ElMjJEM19CT05JTUFTQ09SRV9QQVlDSEVDS19GQUlMRUQlMjIlM0JzJTNBMzAlM0ElMjJkM19jZmdfbW9kX19zRDNCb25pbWFTY29yZVVzZXIlMjIlM0JzJTNBMCUzQSUyMiUyMiUzQnMlM0EzMCUzQSUyMmQzX2NmZ19tb2RfX3NEM0JvbmltYVNjb3JlUGFzcyUyMiUzQnMlM0EwJTNBJTIyJTIyJTNCcyUzQTQzJTNBJTIyZDNfY2ZnX21vZF9fc0QzQm9uaW1hU2NvcmVMaW1pdEV4Y2VlZGVkVGV4dCUyMiUzQnMlM0EzNSUzQSUyMkQzX0JPTklNQVNDT1JFX0NSRURJVExJTUlUX0VYQ0VFREVEJTIyJTNCJTdE';
 
@@ -124,6 +125,16 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
             'sExtra'      => '',
             'blMultilang' => false,
         ],
+        'oxuser__d3bonimadonttreat'        => [
+            'sTableName'  => 'oxuser',
+            'sFieldName'  => 'd3bonimadonttreat',
+            'sType'       => 'INT(1)',
+            'blNull'      => false,
+            'sDefault'    => '0',
+            'sComment'    => 'Boniversum keine Nachbehandlung',
+            'sExtra'      => '',
+            'blMultilang' => false,
+        ],
         'oxgroups__d3bonimadontcheck'        => [
             'sTableName'  => 'oxgroups',
             'sFieldName'  => 'd3bonimadontcheck',
@@ -131,6 +142,16 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
             'blNull'      => false,
             'sDefault'    => '0',
             'sComment'    => 'Boniversum keine Pruefung',
+            'sExtra'      => '',
+            'blMultilang' => false,
+        ],
+        'oxgroups__d3bonimadonttreat'        => [
+            'sTableName'  => 'oxgroups',
+            'sFieldName'  => 'd3bonimadonttreat',
+            'sType'       => 'INT(1)',
+            'blNull'      => false,
+            'sDefault'    => '0',
+            'sComment'    => 'Boniversum keine Nachbehandlung',
             'sExtra'      => '',
             'blMultilang' => false,
         ],
@@ -710,7 +731,7 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      */
-    public function checkBonimaTableExist()
+    public function checkBonimaTableExist(): bool
     {
         return $this->_checkTableNotExist('d3bonimascore');
     }
@@ -722,11 +743,11 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseErrorException
      * @throws ConnectionException
      */
-    public function updateBonimaTableExist()
+    public function updateBonimaTableExist(): bool
     {
         $blRet = false;
         if ($this->checkBonimaTableExist()) {
-            $blRet  = $this->_addTable2('d3bonimascore', $this->aFields, $this->aIndizes, '', 'InnoDB');
+            $blRet  = $this->_addTable2('d3bonimascore', $this->aFields, $this->aIndizes, '');
         }
 
         return $blRet;
@@ -738,7 +759,7 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      */
-    public function checkBonimaResponseTableExist()
+    public function checkBonimaResponseTableExist(): bool
     {
         return $this->_checkTableNotExist('d3bonimascoreresponse');
     }
@@ -750,11 +771,11 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      */
-    public function updateBonimaResponseTableExist()
+    public function updateBonimaResponseTableExist(): bool
     {
         $blRet = false;
         if ($this->checkBonimaResponseTableExist()) {
-            $blRet  = $this->_addTable2('d3bonimascoreresponse', $this->aFields, $this->aIndizes, '', 'InnoDB');
+            $blRet  = $this->_addTable2('d3bonimascoreresponse', $this->aFields, $this->aIndizes, '');
         }
 
         return $blRet;
@@ -766,7 +787,7 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DBALException
      * @throws DatabaseConnectionException
      */
-    public function checkScoreItemsExist()
+    public function checkScoreItemsExist(): bool
     {
         $blRet = false;
 
@@ -795,7 +816,7 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      */
-    public function updateScoreItemsExist()
+    public function updateScoreItemsExist(): bool
     {
         $blRet = false;
 
@@ -892,13 +913,14 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws ConnectionException
      * @throws DatabaseConnectionException
      */
-    public function checkValidunc7FromValue()
+    public function checkValidunc7FromValue(): bool
     {
         $score = oxNew(d3bonimascore::class);
 
+        /** @var Shop $oShop */
         foreach ($this->getShopListByActiveModule('d3bonimascore') as $oShop) {
             $query = "SELECT count(*) FROM " . $score->getViewName() . " WHERE oxid = MD5(CONCAT('validunc7', ' ', ".$oShop->getId().")) AND scorefrom = '952'";
-            if ((bool) DatabaseProvider::getDb()->getOne($query)) {
+            if (DatabaseProvider::getDb()->getOne($query)) {
                 return true;
             }
         }
@@ -913,12 +935,13 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      */
-    public function updateValidunc7FromValue()
+    public function updateValidunc7FromValue(): bool
     {
         $score = oxNew(d3bonimascore::class);
 
         $blRet = false;
 
+        /** @var Shop $oShop */
         foreach ($this->getShopListByActiveModule('d3bonimascore') as $oShop) {
             $query = "SELECT oxid FROM " . $score->getViewName() . " WHERE oxid = MD5(CONCAT('validunc7', ' ', ".$oShop->getId().")) AND scorefrom = '952'";
             foreach (DatabaseProvider::getDb()->getAll($query) as $fields) {
@@ -935,7 +958,7 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
                     ],
                     ['OXID'    => $fields['OXID']]
                 );
-                if ($blRet == false) {
+                if (!$blRet) {
                     break;
                 }
             }
@@ -949,13 +972,14 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws ConnectionException
      * @throws DatabaseConnectionException
      */
-    public function checkInvalid10Values()
+    public function checkInvalid10Values(): bool
     {
         $score = oxNew(d3bonimascore::class);
 
+        /** @var Shop $oShop */
         foreach ($this->getShopListByActiveModule('d3bonimascore') as $oShop) {
             $query = "SELECT count(*) FROM " . $score->getViewName() . " WHERE oxid = MD5(CONCAT('invalid10', ' ', ".$oShop->getId().")) AND scorefrom = '0' AND scoreto = '10000'";
-            if ((bool) DatabaseProvider::getDb()->getOne($query)) {
+            if (DatabaseProvider::getDb()->getOne($query)) {
                 return true;
             }
         }
@@ -970,12 +994,13 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      */
-    public function updateInvalid10Values()
+    public function updateInvalid10Values(): bool
     {
         $score = oxNew(d3bonimascore::class);
 
         $blRet = false;
 
+        /** @var Shop $oShop */
         foreach ($this->getShopListByActiveModule('d3bonimascore') as $oShop) {
             $query = "SELECT oxid FROM " . $score->getViewName() . " WHERE oxid = MD5(CONCAT('invalid10', ' ', ".$oShop->getId().")) AND scorefrom = '0' AND scoreto = '10000'";
             foreach (DatabaseProvider::getDb()->getAll($query) as $fields) {
@@ -998,7 +1023,7 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
                     ],
                     ['OXID'    => $fields['OXID']]
                 );
-                if ($blRet == false) {
+                if (!$blRet) {
                     break;
                 }
             }
@@ -1013,11 +1038,12 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
      * @throws StandardException
+     * @throws ReflectionException
      * @throws d3ParameterNotFoundException
      * @throws d3ShopCompatibilityAdapterException
      * @throws d3_cfg_mod_exception
      */
-    public function hasUnregisteredFiles()
+    public function hasUnregisteredFiles(): bool
     {
         return $this->_hasUnregisteredFiles('d3bonimascore', ['blocks', 'd3FileRegister']);
     }
@@ -1027,11 +1053,12 @@ UNZMHhpWkdOTWR2aHkyejRqTWVTYVdkc2h1cllvWVNZNG90eUhkV0FTa3dMWnZnPT0=';
      * @throws DBALException
      * @throws DatabaseConnectionException
      * @throws DatabaseErrorException
+     * @throws ReflectionException
      * @throws StandardException
      * @throws d3ShopCompatibilityAdapterException
      * @throws d3_cfg_mod_exception
      */
-    public function showUnregisteredFiles()
+    public function showUnregisteredFiles(): bool
     {
         return $this->_showUnregisteredFiles('d3bonimascore', ['blocks', 'd3FileRegister']);
     }

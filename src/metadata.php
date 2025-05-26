@@ -33,7 +33,7 @@ $aModule = [
         'de' => 'Dieses Modul bindet BonimaScoreIdent im Checkout ein.',
         'en' => '',
     ],
-    'version'      => '4.0.1.0',
+    'version'      => '4.1.2.0',
     'author'       => 'D&sup3; Data Development (Inh.: Thomas Dartsch)',
     'email'        => 'support@shopmodule.com',
     'url'          => 'https://www.oxidmodule.com/',
@@ -65,6 +65,11 @@ $aModule = [
     ],
     'settings'     => [],
     'blocks'      => [
+        [
+            'template'  => 'payment_main.tpl',
+            'block'     => 'admin_payment_main_form',
+            'file'      => 'Application/views/blocks/admin/admin_payment_main_form.tpl',
+        ],
         [
             'template'  => 'page/checkout/inc/payment_other.tpl',
             'block'     => 'checkout_payment_longdesc',
