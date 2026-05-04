@@ -1,0 +1,257 @@
+{% include "headitem.html.twig" with {title: "GENERAL_ADMIN_TITLE"|translate} %}
+<link rel="stylesheet" type="text/css" href="{{ oViewConf.getModuleUrl('d3bonimascore', 'out/Css/admin_bonimascore.css') }}" />
+
+<script type="text/javascript">
+    <!--
+    function editThis( sID )
+    {
+        let oTransfer = top.basefrm.edit.document.getElementById( "transfer" );
+        oTransfer.oxid.value = sID;
+        oTransfer.cl.value = top.basefrm.list.sDefClass;
+
+        //forcing edit frame to reload after submit
+        top.forceReloadingEditFrame();
+
+        let oSearch = top.basefrm.list.document.getElementById( "search" );
+        oSearch.oxid.value = sID;
+        oSearch.actedit.value = 0;
+        oSearch.submit();
+    }
+    {% if not oxparentid %}
+        window.onload = function ()
+        {
+            {% if updatelist == 1 %}
+            top.oxid.admin.updateList('{{ oxid }}');
+            {% endif %}
+            let oField = top.oxid.admin.getLockTarget();
+            oField.onchange = oField.onkeyup = oField.onmouseout = top.oxid.admin.unlockSave;
+        }
+    {% endif %}
+    //-->
+</script>
+
+{% if readonly %}
+    {% set readonly = "readonly disabled" %}
+{% else %}
+    {% set readonly = "" %}
+{% endif %}
+
+<form name="transfer" id="transfer" action="{{ oViewConf.getSelfLink() }}" method="post">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+    <input type="hidden" name="oxidCopy" value="{{ oxid }}">
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName()|raw }}">
+    <input type="hidden" name="editlanguage" value="{{ editlanguage }}">
+</form>
+
+{% set config = oView.d3GetSettings() %}
+<form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink() }}" method="post" style="padding: 0; margin: 0; height:0;" enctype="multipart/form-data">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName()|raw }}">
+    <input type="hidden" name="fnc" value="">
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+
+    <h1>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SOAPCONFIG' }) }}</h1>
+
+    <table style="width: 100%;">
+        <tbody>
+            <tr>
+                <td colspan="2">
+                    {% include "@d3modcfg_lib/admin/inc/active.html.twig" %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="d3bonimascore">
+      <tbody>
+        <tr class="headings">
+            <th>{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLMAINCONFIG" }) }}</th>
+            <th></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BonimaScoreProdId">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_PRODID' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BonimaScoreProdId]" id="sD3BonimaScoreProdId" value="{{ config.getValue('sD3BonimaScoreProdId') }}" />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_PRODID_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_PRODID_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BonimaScoreUser">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_USER' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BonimaScoreUser]" id="sD3BonimaScoreUser" value="{{ config.getValue('sD3BonimaScoreUser') }}" />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_USER_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_USER_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BonimaScorePass">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_PASS' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BonimaScorePass]" id="sD3BonimaScorePass" value="{{ config.getValue('sD3BonimaScorePass') }}" />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_PASS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_PASS_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BonimaScoreCountry">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_COUNTRY_DE' }) }}</label></strong>
+            </td>
+            <td>
+                <select name="config[sD3BonimaScoreCountry]" id="sD3BonimaScoreCountry">
+                    {% for oCountry in oView.d3GetCountryList() %}
+                        <option {% if oCountry.getId() == config.getValue('sD3BonimaScoreCountry') %}selected=""{% endif %} value="{{ oCountry.getId() }}">{{ oCountry.getFieldData('oxtitle') }}</option>
+                    {% endfor %}
+                </select>
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_COUNTRY_DE_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_COUNTRY_DE_DESC")} %}
+            </td>
+        </tr>
+
+        <tr class="headings">
+            <th>{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLVALIDPERIOD" }) }} {% if false == oView.hasPremiumOption() %}{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLOPTIONNOTACTIVE" }) }}{% endif %}</th>
+            <th></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="iD3BonimaScoreValidPeriod">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_VALIDPERIOD' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[iD3BonimaScoreValidPeriod]" id="iD3BonimaScoreValidPeriod" value="{{ config.getValue('iD3BonimaScoreValidPeriod') }}" {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_VALIDPERIOD_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_VALIDPERIOD_DESC")} %}
+            </td>
+        </tr>
+
+        <tr class="headings">
+            <th>{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLCHECKDELADDR" }) }} {% if false == oView.hasPremiumOption() %}{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLOPTIONNOTACTIVE" }) }}{% endif %}</th>
+            <th></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="bD3BonimaScoreDelAddrCheck">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_CHECKDELADDRFIELDS' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="hidden" name="config[bD3BonimaScoreDelAddrCheck]" value="0">
+                <input type="checkbox" name="config[bD3BonimaScoreDelAddrCheck]" id="bD3BonimaScoreDelAddrCheck" value="1" {% if config.getValue('bD3BonimaScoreDelAddrCheck') %}checked="checked"{% endif %} {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_CHECKDELADDRFIELDS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_CHECKDELADDRFIELDS_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BoniScoreDelAddrFields">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_DELADDRFIELDS' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BoniScoreDelAddrFields]" id="sD3BoniScoreDelAddrFields" value="{{ config.getValue('sD3BoniScoreDelAddrFields') }}" {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_DELADDRFIELDS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_DELADDRFIELDS_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BoniScoreDelAddrForbPayments">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_DELADDRFORBPAYMENTS' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BoniScoreDelAddrForbPayments]" id="sD3BoniScoreDelAddrForbPayments" value="{{ config.getValue('sD3BoniScoreDelAddrForbPayments') }}" {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_DELADDRFORBPAYMENTS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_DELADDRFORBPAYMENTS_DESC")} %}
+            </td>
+        </tr>
+
+        <tr class="headings">
+            <th>{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLBASKETVALUE" }) }} {% if false == oView.hasPremiumOption() %}{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLOPTIONNOTACTIVE" }) }}{% endif %}</th>
+            <th></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="bD3BonimaScoreCheckBasketValue">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_CHECKBASKETVALUE' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="hidden" name="config[bD3BonimaScoreCheckBasketValue]" value="0">
+                <input type="checkbox" name="config[bD3BonimaScoreCheckBasketValue]" id="bD3BonimaScoreCheckBasketValue" value="1" {% if config.getValue('bD3BonimaScoreCheckBasketValue') %}checked="checked"{% endif %} {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_CHECKBASKETVALUE_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_CHECKBASKETVALUE_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="d3bonimacheckthreshold">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_CHECKBASKETVALUETHRESHOLD' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[d3bonimacheckthreshold]" id="d3bonimacheckthreshold" value="{{ config.getValue('d3bonimacheckthreshold') }}" {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_CHECKBASKETVALUETHRESHOLD_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_CHECKBASKETVALUETHRESHOLD_DESC")} %}
+            </td>
+        </tr>
+
+        <tr class="headings">
+            <th>{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLEXCLUDEUSERS" }) }} {% if false == oView.hasPremiumOption() %}{{ translate({ ident: "D3_BONIMASCORE_ADMIN_HLOPTIONNOTACTIVE" }) }}{% endif %}</th>
+            <th></th>
+            <th></th>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="bD3BonimaScoreExcludeUsersFromCheck">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_EXCLUDEUSERS' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="hidden" name="config[bD3BonimaScoreExcludeUsersFromCheck]" value="0">
+                <input type="checkbox" name="config[bD3BonimaScoreExcludeUsersFromCheck]" id="bD3BonimaScoreExcludeUsersFromCheck" value="1" {% if config.getValue('bD3BonimaScoreExcludeUsersFromCheck') %}checked="checked"{% endif %} {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_EXCLUDEUSERS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_EXCLUDEUSERS_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BoniScoreTLDTreatment">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_TLDTREATMENT' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BoniScoreTLDTreatment]" id="sD3BoniScoreTLDTreatment" value="{{ config.getValue('sD3BoniScoreTLDTreatment') }}" {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_TLDTREATMENT_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_TLDTREATMENT_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong><label for="sD3BoniScoreTreatedScoreValue">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_TREATEDSCOREVALUE' }) }}</label></strong>
+            </td>
+            <td>
+                <input type="text" name="config[sD3BoniScoreTreatedScoreValue]" id="sD3BoniScoreTreatedScoreValue" value="{{ config.getValue('sD3BoniScoreTreatedScoreValue') }}" {% if false == oView.hasPremiumOption() %} disabled{% endif %} />
+            </td>
+            <td>
+                {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_TREATEDSCOREVALUE_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_TREATEDSCOREVALUE_DESC")} %}
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: right;">
+                <input onclick="document.myedit.fnc.value='save';" type="submit" value="{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SAVE' }) }}" />
+            </td>
+            <td></td>
+        </tr>
+        </tbody>
+    </table>
+</form>
+
+{% include "@d3modcfg_lib/admin/inc/inc.html.twig" %}

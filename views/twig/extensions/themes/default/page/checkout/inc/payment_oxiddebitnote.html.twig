@@ -1,0 +1,15 @@
+{% extends "page/checkout/inc/payment_oxiddebitnote.html.twig" %}
+
+{% block checkout_payment_longdesc %}
+    {# ** wenn Modul aktiv und Zahlart nicht in Safe payments ist ** #}
+    {% d3modcfgcheck modid="d3bonimascore" %}{% endd3modcfgcheck %}
+
+    {% if mod_d3bonimascore and false == oView.d3PaymentIsSafe(sPaymentID) %}
+        {% for mandatoryFieldName in oView.d3GetNotRequestedCombinedMandatoryFields() %}
+            {% set sTplName = "@d3bonimascore/apex/mandatoryfields/"|cat(mandatoryFieldName)|cat('.html.twig') %}
+            {% include sTplName %}
+        {% endfor %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

@@ -1,0 +1,13 @@
+<div class="input-box">
+    <label for="{{ sPaymentId }}_safepayments" style="position: absolute; left: -9999em">{{ translate({ ident: "d3bonimascore_mypayments" }) }}</label>
+    <select name="config[{{ sConfigId }}][payments][]" size="4" multiple="multiple" id="{{ sPaymentId }}_safepayments">
+        <option>{{ translate({ ident: "D3_BONIMASCORE_PAYMENTS_PLEASE_CHOOSE" }) }}</option>
+        {% for sPaymentId, oPayment in oPaymentList %}
+            {% if false == oView.isSafePayment(sPaymentId) %}
+                {% block d3_bonimascore_matrix_paymentitem %}
+                    <option value="{{ sPaymentId }}" {% if sPaymentId in aSelectedPayments %}selected="selected"{% endif %}>{{ oPayment.getFieldData('oxdesc') }}</option>
+                {% endblock %}
+            {% endif %}
+        {% endfor %}
+    </select>
+</div>

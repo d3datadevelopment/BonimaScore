@@ -1,0 +1,96 @@
+site_name: Boniversum · __PLUGIN_VERSION__
+docs_dir: .
+use_directory_urls: true
+
+theme:
+  name: material
+  language: de
+  logo: assets/logo.svg
+  palette:
+      # Palette toggle for light mode
+    - scheme: default
+      primary: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - scheme: slate
+      primary: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.path
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+    - toc.integrate
+
+  icon:
+    logo: material/library
+
+extra_css:
+  - assets/extra.css
+
+plugins:
+  - macros
+  - include-markdown
+  - search:
+      lang: de
+      separator: '[\s\-\.]+'
+
+nav:
+  - Übersicht: index.md
+  - Editionen: editionen.md
+  - Installation:
+    - Überblick: installation/start.md
+    - Anforderungen:
+      - Systemanforderungen: installation/anforderungen/systemanforderungen.md
+    - Neuinstallation: installation/neuinstallation.md
+    - Update: installation/update.md
+    - Deinstallation: installation/deinstallation.md
+    - Installationsprüfung: installation/installationspruefung.md
+  - Handbuch:
+    - Einstieg:
+      - Inhalte: handbuch/inhalte.md
+    - Bonitätsbewertung:
+      - Entscheidungsmatrix: handbuch/entscheidungsmatrix.md
+      - Letztes Rating am Kundenkonto: handbuch/letzterscore.md
+  - Changelog: changelog.md
+  - Support:
+    - Hilfe und Support: support/hilfe_und_support.md
+    - Lizenzen: support/lizenzen.md
+
+extra:
+  modulename:    "BonimaScore"
+  modulefolder:  "bonimascore"
+  metadataident: "d3bonimascore"
+  modcfgident:   "d3bonimascore"
+  composerident: "d3/bonimascore"
+  menutitle:     "BonimaScore"
+  moduleversion: "__PLUGIN_VERSION__"
+  homepage: https://docs.oxidmodule.com/
+  generator: false
+  doc_version: "__PLUGIN_VERSION__"
+  last_updated: "__PLUGIN_DATE__"
+
+copyright: >
+  <a href="https://www.d3data.de/">Copyright &copy; __YEAR__ D3 Data Development · Inh. Thomas Dartsch</a> ·
+  Dokumentation Stand: __PLUGIN_DATE__
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg

@@ -1,0 +1,22 @@
+{% set user = oView.getUser() %}
+{% set salutation = user.getFieldData('oxsal') %}
+
+{% block d3_bonimascore_mandatory_salutation %}
+    <div class="row">
+        <label class="req control-label col-12 col-lg-12 text-md-left text-lg-right" for="oxSalutation_{{ sPaymentID }}">{{ translate({ ident: "TITLE" }) }}</label>
+        <div class="col-12 col-lg-9">
+            <select
+                id="oxSalutation_{{ sPaymentID }}"
+                class="oxMonth form-control selectpicker"
+                name="d3bonimascore_{{ sPaymentID }}_oxsal"
+                {% if oView.isFieldRequired("oxuser__oxsal") %} required=""{% endif %}
+            >
+                {% block d3_bonimascore_mandatory_salutation_items %}
+                    <option value="" {% if empty(salutation) %}SELECTED{% endif %}>{{ translate({ ident: "D3_BONIMASCORE_SELECT_SALUTATION" }) }}</option>
+                    <option value="MRS" {% if salutation|lower  == "mrs" %}SELECTED{% endif %}>{{ translate({ ident: "MRS" }) }}</option>
+                    <option value="MR"  {% if salutation|lower  == "mr" %}SELECTED{% endif %}>{{ translate({ ident: "MR" }) }}</option>
+                {% endblock %}
+            </select>
+        </div>
+    </div>
+{% endblock %}

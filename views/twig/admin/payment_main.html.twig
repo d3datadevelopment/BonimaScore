@@ -1,0 +1,83 @@
+{% include "headitem.html.twig" with {title: "GENERAL_ADMIN_TITLE"|translate} %}
+<link rel="stylesheet" type="text/css" href="{{ oViewConf.getModuleUrl('d3bonimascore', 'out/Css/admin_bonimascore.css') }}" />
+
+<script type="text/javascript">
+    <!--
+    function editThis( sID )
+    {
+        let oTransfer = top.basefrm.edit.document.getElementById( "transfer" );
+        oTransfer.oxid.value = sID;
+        oTransfer.cl.value = top.basefrm.list.sDefClass;
+
+        //forcing edit frame to reload after submit
+        top.forceReloadingEditFrame();
+
+        let oSearch = top.basefrm.list.document.getElementById( "search" );
+        oSearch.oxid.value = sID;
+        oSearch.actedit.value = 0;
+        oSearch.submit();
+    }
+    {% if not oxparentid %}
+        window.onload = function ()
+        {
+            {% if updatelist == 1 %}
+            top.oxid.admin.updateList('{{ oxid }}');
+            {% endif %}
+            let oField = top.oxid.admin.getLockTarget();
+            oField.onchange = oField.onkeyup = oField.onmouseout = top.oxid.admin.unlockSave;
+        }
+    {% endif %}
+    //-->
+</script>
+
+{% if readonly %}
+    {% set readonly = "readonly disabled" %}
+{% else %}
+    {% set readonly = "" %}
+{% endif %}
+
+<form name="transfer" id="transfer" action="{{ oViewConf.getSelfLink() }}" method="post">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+    <input type="hidden" name="oxidCopy" value="{{ oxid }}">
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName()|raw }}">
+    <input type="hidden" name="editlanguage" value="{{ editlanguage }}">
+</form>
+
+{% block d3_bonimascore_safepayments_outerform %}
+    <form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink() }}" method="post" style="padding: 0; margin: 0; height:0;" enctype="multipart/form-data">
+        {{ oViewConf.getHiddenSid()|raw }}
+        <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName()|raw }}">
+        <input type="hidden" name="fnc" value="">
+        <input type="hidden" name="oxid" value="{{ oxid }}">
+
+        {% block d3_bonimascore_safepayments_innerform %}
+            <div class="d3Info"><label for="safepayments">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SAFEPAYMENTINFO' }) }}</label></div>
+            <table cellspacing="0" class="d3bonimascore">
+                <tbody>
+                    {% block d3_bonimascore_safepayments_innertable %}
+                        <tr>
+                            <td>
+                                <select multiple="" size="{{ oView.d3GetPaymentList()|length }}" name="safepayments[]" id="safepayments">
+                                    {% for sPaymentId, oPayment in oView.d3GetPaymentList() %}
+                                        {% block d3_bonimascore_safepayments_select %}
+                                            <option {% if oPayment.oxpayments__d3bonimascoresafe.value %}selected=""{% endif %} value="{{ sPaymentId }}">{{ oPayment.oxpayments__oxdesc.value }}</option>
+                                        {% endblock %}
+                                    {% endfor %}
+                                </select>
+                            </td>
+                        </tr>
+                    {% endblock %}
+                <tr>
+                    <td>
+                        <input onclick="document.myedit.fnc.value='save';" type="submit" value="{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SAVE' }) }}" />
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        {% endblock %}
+    </form>
+{% endblock %}
+
+{% include "bottomnaviitem.html.twig" %}
+{% include "bottomitem.html.twig" %}

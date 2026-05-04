@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://anfragen.services.ceg_plus.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:ns="http://anfragen.services.ceg_plus.com"
+    xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"
+    xmlns:ax26="http://auskunft.anfragen.services.ceg_plus.com/xsd"
+    xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+    xmlns:ax22="http://eingabe.anfragen.services.ceg_plus.com/xsd"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+    <wsdl:documentation>AnfragenService</wsdl:documentation>
+    <wsdl:types>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="unqualified" targetNamespace="http://auskunft.anfragen.services.ceg_plus.com/xsd">
+            <xs:complexType name="Bonitaetsauskunft">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="auskunft" nillable="true" type="ax26:Auskunft"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Auskunft">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="XMLVersion" nillable="true" type="ax26:XMLVersion"/>
+                    <xs:element minOccurs="0" name="module" nillable="true" type="ax26:Module"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="XMLVersion">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="versionsnummer" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Module">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresskontrollModul" nillable="true" type="ax26:AdresskontrollModul"/>
+                    <xs:element minOccurs="0" name="anfragedatenModul" nillable="true" type="ax26:AnfragedatenModul"/>
+                    <xs:element minOccurs="0" name="anschriftenModul" nillable="true" type="ax26:AnschriftenModul"/>
+                    <xs:element minOccurs="0" name="auftragModul" nillable="true" type="ax26:AuftragModul"/>
+                    <xs:element minOccurs="0" name="bewertungsdatenModul" nillable="true" type="ax26:BewertungsdatenModul"/>
+                    <xs:element minOccurs="0" name="fehlerModul" nillable="true" type="ax26:FehlerModul"/>
+                    <xs:element minOccurs="0" name="geodatenModul" nillable="true" type="ax26:GeodatenModul"/>
+                    <xs:element minOccurs="0" name="gerichtsdatenModul" nillable="true" type="ax26:GerichtsdatenModul"/>
+                    <xs:element minOccurs="0" name="identModul" nillable="true" type="ax26:IdentModul"/>
+                    <xs:element minOccurs="0" name="inkassodatenModul" nillable="true" type="ax26:InkassodatenModul"/>
+                    <xs:element minOccurs="0" name="kontendatenModulEigene" nillable="true" type="ax26:KontendatenModulEigene"/>
+                    <xs:element minOccurs="0" name="kontendatenModulNegativ" nillable="true" type="ax26:KontendatenModulNegativ"/>
+                    <xs:element minOccurs="0" name="kontendatenModulPositiv" nillable="true" type="ax26:KontendatenModulPositiv"/>
+                    <xs:element minOccurs="0" name="namenModul" nillable="true" type="ax26:NamenModul"/>
+                    <xs:element minOccurs="0" name="recherchedatenModul" nillable="true" type="ax26:RecherchedatenModul"/>
+                    <xs:element minOccurs="0" name="scoreModul" nillable="true" type="ax26:ScoreModul"/>
+                    <xs:element minOccurs="0" name="telefondatenModul" nillable="true" type="ax26:TelefondatenModul"/>
+                    <xs:element minOccurs="0" name="verflechtungsdatenModul" nillable="true" type="ax26:VerflechtungsdatenModul"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AdresskontrollModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresskontrollen" nillable="true" type="ax26:Adresskontrollen"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adresskontrollen">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresskontrolle" nillable="true" type="ax26:Adresskontrolle"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adresskontrolle">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresse" nillable="true" type="ax26:Adresse"/>
+                    <xs:element minOccurs="0" name="adressvalidierungsstatusFein" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="adressvalidierungsstatusGrob" nillable="true" type="ax26:AdressvalidierungsstatusGrob"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adresse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="hausnummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="hausnummernzusatz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="laenderkennzeichen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ort" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ortszusatz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="plz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="strasse" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AdressvalidierungsstatusGrob">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AnfragedatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anfragen" nillable="true" type="ax26:Anfragen"/>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Anfragen">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="anfrage" nillable="true" type="ax26:Anfrage"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Anfrage">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="auftragErstellungsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="auftragErstellungsuhrzeit" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="bankLKZ" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="bankleitzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="bankname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="branche" nillable="true" type="ax26:Branche"/>
+                    <xs:element minOccurs="0" name="kontonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="kontoverwendung" nillable="true" type="ax26:Kontoverwendung"/>
+                    <xs:element minOccurs="0" name="kreditsumme" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="telefonGeschaeftlich" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="telefonPrivat" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adressen">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="adresse" nillable="true" type="ax26:Adresse"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Branche">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Kontoverwendung">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Person">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anrede" nillable="true" type="ax26:Anrede"/>
+                    <xs:element minOccurs="0" name="geburtsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="geburtsname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="name" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorname" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Anrede">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AnschriftenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anschriften" nillable="true" type="ax26:Anschriften"/>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlAktuelleAnschriften" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Anschriften">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="anschrift" nillable="true" type="ax26:Anschrift"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Anschrift">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressbereich" nillable="true" type="ax26:Adressbereich"/>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="adresslieferungsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="adressquelle" nillable="true" type="ax26:Adressquelle"/>
+                    <xs:element minOccurs="0" name="adresstyp" nillable="true" type="ax26:Adresstyp"/>
+                    <xs:element minOccurs="0" name="adressvalidierungsstatusFein" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="adressvalidierungsstatusGrob" nillable="true" type="ax26:AdressvalidierungsstatusGrob"/>
+                    <xs:element minOccurs="0" name="anzahlDatenlieferantenKonten" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlDatenlieferantenVVC" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="kennzeichenFirmenadresse" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adressbereich">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adressquelle">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Adresstyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AuftragModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="auftragErstellungsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="auftragErstellungsuhrzeit" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="auftragNummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="auftraggeberBranche" nillable="true" type="ax26:AuftraggeberBranche"/>
+                    <xs:element minOccurs="0" name="auftraggeberKundennummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="eingabedaten" nillable="true" type="ax26:Eingabedaten"/>
+                    <xs:element minOccurs="0" name="produkt" nillable="true" type="ax26:Produkt"/>
+                    <xs:element minOccurs="0" name="produktergebnis" nillable="true" type="ax26:Produktergebnis"/>
+                    <xs:element minOccurs="0" name="sbbkennung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="sprache" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AuftraggeberBranche">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Eingabedaten">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="bankLKZ" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="bankleitzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="bankname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="berechtigtesInteresse" nillable="true" type="ax26:BerechtigtesInteresse"/>
+                    <xs:element minOccurs="0" name="geschaeftszeichen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="kontonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="telefonnummerGeschaeftlich" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="telefonnummerPrivat" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="BerechtigtesInteresse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Produkt">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Produktergebnis">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="BewertungsdatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="ampel" nillable="true" type="ax26:Ampel"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="krediturteil" nillable="true" type="ax26:Krediturteil"/>
+                    <xs:element minOccurs="0" name="risikoklasse" nillable="true" type="ax26:Risikoklasse"/>
+                    <xs:element minOccurs="0" name="zahlungsweise" nillable="true" type="ax26:Zahlungsweise"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Ampel">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Krediturteil">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Risikoklasse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Zahlungsweise">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="FehlerModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anfrageNummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="fehlercode" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="GeodatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="auftragAdressen" nillable="true" type="ax26:AuftragAdressen"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AuftragAdressen">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="auftragAdresse" nillable="true" type="ax26:AuftragAdresse"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AuftragAdresse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresse" nillable="true" type="ax26:Adresse"/>
+                    <xs:element minOccurs="0" name="alterstrukturUeber60" nillable="true" type="ax26:AlterstrukturUeber60"/>
+                    <xs:element minOccurs="0" name="alterstrukturUnter30" nillable="true" type="ax26:AlterstrukturUnter30"/>
+                    <xs:element minOccurs="0" name="anonymitaetsBeduerfnis" nillable="true" type="ax26:AnonymitaetsBeduerfnis"/>
+                    <xs:element minOccurs="0" name="anzahlGewerbebetriebeProHaus" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlHaushalteProHaus" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="bebauungstyp" nillable="true" type="ax26:Bebauungstyp"/>
+                    <xs:element minOccurs="0" name="familienstruktur" nillable="true" type="ax26:Familienstruktur"/>
+                    <xs:element minOccurs="0" name="gemeindekennziffer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="haus" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="kaufkraftindex" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="marktzelle" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="micromtyp" nillable="true" type="ax26:Micromtyp"/>
+                    <xs:element minOccurs="0" name="risikoScore" nillable="true" type="ax26:RisikoScore"/>
+                    <xs:element minOccurs="0" name="sozialerStatusScore" nillable="true" type="ax26:SozialerStatusScore"/>
+                    <xs:element minOccurs="0" name="strassenabschnitt" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="strassentyp" nillable="true" type="ax26:Strassentyp"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AlterstrukturUeber60">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AlterstrukturUnter30">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AnonymitaetsBeduerfnis">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Bebauungstyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Familienstruktur">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Micromtyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RisikoScore">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="SozialerStatusScore">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Strassentyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="GerichtsdatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahlEinzelmerkmale" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlNegativmerkmaleGesamt" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlVerfahren" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="gerichtsmerkmale" nillable="true" type="ax26:Gerichtsmerkmale"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Gerichtsmerkmale">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="gerichtsmerkmal" nillable="true" type="ax26:Gerichtsmerkmal"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Gerichtsmerkmal">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresse" nillable="true" type="ax26:Adresse"/>
+                    <xs:element minOccurs="0" name="aktenzeichen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="amtsgericht" nillable="true" type="ax26:Amtsgericht"/>
+                    <xs:element minOccurs="0" name="anlageNegativmerkmal" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="crefonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="meldedatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="negativmerkmal" nillable="true" type="ax26:Negativmerkmal"/>
+                    <xs:element minOccurs="0" name="negativmerkmalstyp" nillable="true" type="ax26:Negativmerkmalstyp"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="quelleUebertragenesMerkmal" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="uebertragenesMerkmal" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vcName" nillable="true" type="ax26:VcName"/>
+                    <xs:element minOccurs="0" name="verfahrensschritte" nillable="true" type="ax26:Verfahrensschritte"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Amtsgericht">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Negativmerkmal">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Negativmerkmalstyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="VcName">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verfahrensschritte">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="verfahrensschritt" nillable="true" type="ax26:Verfahrensschritt"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verfahrensschritt">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="eintragungsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="verfahrensschritt" nillable="true" type="ax26:Verfahrensschritt2"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verfahrensschritt2">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="IdentModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="identifizierung" nillable="true" type="ax26:Identifizierung"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Identifizierung">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="InkassodatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahlAbgeschlossenerInkassoverfahrenGesamt" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlAbgeschlossenerMSverfahren" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlAbgeschlossenerUESverfahren" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlInkassoverfahrenGesamt" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlMS" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlOffenerInkassoverfahrenGesamt" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlOffenerMSverfahren" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlOffenerUESverfahren" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlUES" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="gerichtlicheInkassomerkmale" nillable="true" type="ax26:GerichtlicheInkassomerkmale"/>
+                    <xs:element minOccurs="0" name="vorgerichtlicheInkassomerkmale" nillable="true" type="ax26:VorgerichtlicheInkassomerkmale"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="GerichtlicheInkassomerkmale">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="inkassomerkmal" nillable="true" type="ax26:Inkassomerkmal"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Inkassomerkmal">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="aktennummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="amtsgericht" nillable="true" type="ax26:Amtsgericht"/>
+                    <xs:element minOccurs="0" name="crefonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="eingangsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="erledigungsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="erledigungskennzeichen" nillable="true" type="ax26:Erledigungskennzeichen"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="gesamtforderungIst" nillable="true" type="ax26:GesamtforderungIst"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="hauptforderungPlan" nillable="true" type="ax26:HauptforderungPlan"/>
+                    <xs:element minOccurs="0" name="inkassotyp" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="quelleUebertragenesMerkmal" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="uebertragenesMerkmal" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vcName" nillable="true" type="ax26:VcName"/>
+                    <xs:element minOccurs="0" name="verfahrensart" nillable="true" type="ax26:Verfahrensart"/>
+                    <xs:element minOccurs="0" name="verzugsdatum" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Erledigungskennzeichen">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="GesamtforderungIst">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="HauptforderungPlan">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verfahrensart">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="VorgerichtlicheInkassomerkmale">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="inkassomerkmal" nillable="true" type="ax26:Inkassomerkmal"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="KontendatenModulEigene">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="konten" nillable="true" type="ax26:Konten"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Konten">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="konto" nillable="true" type="ax26:Konto"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Konto">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="aktualisierungsmonat" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="aktuellerKontostatus" nillable="true" type="ax26:AktuellerKontostatus"/>
+                    <xs:element minOccurs="0" name="branche" nillable="true" type="ax26:Branche"/>
+                    <xs:element minOccurs="0" name="einwilligungsklausel" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="finanzierungsgrund" nillable="true" type="ax26:Finanzierungsgrund"/>
+                    <xs:element minOccurs="0" name="kontonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="kontoverwendung" nillable="true" type="ax26:Kontoverwendung"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="kreditlimit" nillable="true" type="ax26:Kreditlimit"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="kreditsumme" nillable="true" type="ax26:Kreditsumme"/>
+                    <xs:element minOccurs="0" name="merkmalsdatumAktuellerKontostatus" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="merkmalsdatumSchlechtesterKontostatus" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="rate" nillable="true" type="ax26:Rate"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="saldo" nillable="true" type="ax26:Saldo"/>
+                    <xs:element minOccurs="0" name="saldotyp" nillable="true" type="ax26:Saldotyp"/>
+                    <xs:element minOccurs="0" name="schlechtesterKontostatus" nillable="true" type="ax26:SchlechtesterKontostatus"/>
+                    <xs:element minOccurs="0" name="startdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vertragslaufzeit" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorgangsnummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="zahlungsart" nillable="true" type="ax26:Zahlungsart"/>
+                    <xs:element minOccurs="0" name="zahlungsrhythmus" nillable="true" type="ax26:Zahlungsrhythmus"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AktuellerKontostatus">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Finanzierungsgrund">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Kreditlimit">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Kreditsumme">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Rate">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Saldo">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Saldotyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="SchlechtesterKontostatus">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Zahlungsart">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Zahlungsrhythmus">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="KontendatenModulNegativ">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="konten" nillable="true" type="ax26:Konten"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="KontendatenModulPositiv">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="konten" nillable="true" type="ax26:Konten"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="NamenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RecherchedatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="rechercheMerkmale" nillable="true" type="ax26:RechercheMerkmale"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RechercheMerkmale">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="rechercheMerkmal" nillable="true" type="ax26:RechercheMerkmal"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RechercheMerkmal">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="crefonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="rechercheDatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vcName" nillable="true" type="ax26:VcName"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="ScoreModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="scores" nillable="true" type="ax26:Scores"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Scores">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="score" nillable="true" type="ax26:Score"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Score">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="ampel" nillable="true" type="ax26:Ampel"/>
+                    <xs:element minOccurs="0" name="scoreTyp" nillable="true" type="ax26:ScoreTyp"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="ScoreTyp">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="TelefondatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="telefoneintraege" nillable="true" type="ax26:Telefoneintraege"/>
+                    <xs:element minOccurs="0" name="treffertyp" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Telefoneintraege">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="telefoneintrag" nillable="true" type="ax26:Telefoneintrag"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Telefoneintrag">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="rufnummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="rufnummernart" nillable="true" type="ax26:Rufnummernart"/>
+                    <xs:element minOccurs="0" name="teilnehmerart" nillable="true" type="ax26:Teilnehmerart"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="zusatzinfo" nillable="true" type="ax26:Zusatzinfo"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Rufnummernart">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Teilnehmerart">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Zusatzinfo">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresse" nillable="true" type="ax26:Adresse"/>
+                    <xs:element minOccurs="0" name="firmenname1" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="firmenname2" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="firmenname3" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:TelefonZusatzInfoPerson"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="TelefonZusatzInfoPerson">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="nachname1" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="nachname2" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="nachname3" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="namenszusatz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorname1" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorname2" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorname3" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="VerflechtungsdatenModul">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anzahl" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlFunktionsverflechtungen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlKapitalUndFunktionsVerflechtungen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="anzahlKapitalverflechtungen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="existenz" nillable="true" type="xs:string"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="personVerflechtung" nillable="true" type="ax26:PersonVerflechtung"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="PersonVerflechtung">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adressen" nillable="true" type="ax26:Adressen"/>
+                    <xs:element minOccurs="0" name="crefonummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="person" nillable="true" type="ax26:Person"/>
+                    <xs:element minOccurs="0" name="vcName" nillable="true" type="ax26:VcName"/>
+                    <xs:element minOccurs="0" name="verflechtungen" nillable="true" type="ax26:Verflechtungen"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verflechtungen">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="verflechtung" nillable="true" type="ax26:Verflechtung"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verflechtung">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="verflechtungsStartdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="verflechtungsbeteiligtenart" nillable="true" type="ax26:Verflechtungsbeteiligtenart"/>
+                    <xs:element minOccurs="0" name="verflechtungsbetrag" nillable="true" type="ax26:Verflechtungsbetrag"/>
+                    <xs:element minOccurs="0" name="verflechtungseigenschaft" nillable="true" type="ax26:Verflechtungseigenschaft"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="verflechtungsziel" nillable="true" type="ax26:Verflechtungsziel"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verflechtungsbeteiligtenart">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verflechtungsbetrag">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="geldbetrag" nillable="true" type="ax26:Geldbetrag"/>
+                    <xs:element minOccurs="0" name="prozent" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Geldbetrag">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="waehrung" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="wert" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verflechtungseigenschaft">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Verflechtungsziel">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresse" nillable="true" type="ax26:Adresse"/>
+                    <xs:element minOccurs="0" name="crefoZiel" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="datumLetzteFirmenrecherche" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="firmenname1" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="firmenname2" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="firmenname3" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="firmenrechtsform" nillable="true" type="ax26:Firmenrechtsform"/>
+                    <xs:element minOccurs="0" name="zustaendigerVCName" nillable="true" type="ax26:ZustaendigerVCName"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="Firmenrechtsform">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="ZustaendigerVCName">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="value" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="unqualified" targetNamespace="http://eingabe.anfragen.services.ceg_plus.com/xsd">
+            <xs:complexType name="AnfrageFault">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="anfragenummer" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="fehlercode" type="xs:int"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AnfrageEingabedaten">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="adresse1" nillable="true" type="ax22:EingabeAdresse"/>
+                    <xs:element minOccurs="0" name="adresse2" nillable="true" type="ax22:EingabeAdresse"/>
+                    <xs:element minOccurs="0" name="berechtigtesInteresse" type="xs:int"/>
+                    <xs:element minOccurs="0" name="einwilligungsklausel" type="xs:int"/>
+                    <xs:element minOccurs="0" name="geburtsdatum" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="geburtsname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="geschaeftszeichen" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="geschlecht" type="xs:int"/>
+                    <xs:element minOccurs="0" name="nachname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorname" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="vorname2" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="EingabeAdresse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="hausnr" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ort" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="plz" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="strasse" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="AnfrageAnmeldedaten">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="cegpass" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="ceguser" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="prodid" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="unqualified" targetNamespace="http://anfragen.services.ceg_plus.com" xmlns:ax27="http://auskunft.anfragen.services.ceg_plus.com/xsd" xmlns:ax24="http://anfragen.services.ceg_plus.com/xsd" xmlns:ax25="http://eingabe.anfragen.services.ceg_plus.com/xsd">
+            <xs:import namespace="http://anfragen.services.ceg_plus.com/xsd"/>
+            <xs:import namespace="http://eingabe.anfragen.services.ceg_plus.com/xsd"/>
+            <xs:import namespace="http://auskunft.anfragen.services.ceg_plus.com/xsd"/>
+            <xs:element name="getVersion">
+                <xs:complexType>
+                    <xs:sequence/>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="getVersionResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="xs:string"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="AnfragenServiceAnfrageFaultException">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="AnfrageFaultException" nillable="true" type="ax24:AnfrageFaultException"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="anfrage">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="anfrageEingabedaten" nillable="true" type="ax25:AnfrageEingabedaten"/>
+                        <xs:element minOccurs="0" name="anfrageAnmeldedaten" nillable="true" type="ax25:AnfrageAnmeldedaten"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="anfrageResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax27:Bonitaetsauskunft"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="unqualified" targetNamespace="http://anfragen.services.ceg_plus.com/xsd" xmlns:ax23="http://eingabe.anfragen.services.ceg_plus.com/xsd">
+            <xs:import namespace="http://eingabe.anfragen.services.ceg_plus.com/xsd"/>
+            <xs:complexType name="AnfrageFaultException">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="faultInfo" nillable="true" type="ax23:AnfrageFault"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="getVersionRequest">
+        <wsdl:part name="parameters" element="ns:getVersion"/>
+    </wsdl:message>
+    <wsdl:message name="getVersionResponse">
+        <wsdl:part name="parameters" element="ns:getVersionResponse"/>
+    </wsdl:message>
+    <wsdl:message name="anfrageRequest">
+        <wsdl:part name="parameters" element="ns:anfrage"/>
+    </wsdl:message>
+    <wsdl:message name="anfrageResponse">
+        <wsdl:part name="parameters" element="ns:anfrageResponse"/>
+    </wsdl:message>
+    <wsdl:message name="AnfragenServiceAnfrageFaultException">
+        <wsdl:part name="parameters" element="ns:AnfragenServiceAnfrageFaultException"/>
+    </wsdl:message>
+    <wsdl:portType name="AnfragenServicePortType">
+        <wsdl:operation name="getVersion">
+            <wsdl:input message="ns:getVersionRequest" wsaw:Action="urn:getVersion"/>
+            <wsdl:output message="ns:getVersionResponse" wsaw:Action="urn:getVersionResponse"/>
+        </wsdl:operation>
+        <wsdl:operation name="anfrage">
+            <wsdl:input message="ns:anfrageRequest" wsaw:Action="urn:anfrage"/>
+            <wsdl:output message="ns:anfrageResponse" wsaw:Action="urn:anfrageResponse"/>
+            <wsdl:fault message="ns:AnfragenServiceAnfrageFaultException" name="AnfragenServiceAnfrageFaultException" wsaw:Action="urn:anfrageAnfragenServiceAnfrageFaultException"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="AnfragenServiceSoap11Binding" type="ns:AnfragenServicePortType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="getVersion">
+            <soap:operation soapAction="urn:getVersion" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="anfrage">
+            <soap:operation soapAction="urn:anfrage" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="AnfragenServiceAnfrageFaultException">
+                <soap:fault use="literal" name="AnfragenServiceAnfrageFaultException"/>
+            </wsdl:fault>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="AnfragenServiceSoap12Binding" type="ns:AnfragenServicePortType">
+        <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="getVersion">
+            <soap12:operation soapAction="urn:getVersion" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="anfrage">
+            <soap12:operation soapAction="urn:anfrage" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+            <wsdl:fault name="AnfragenServiceAnfrageFaultException">
+                <soap12:fault use="literal" name="AnfragenServiceAnfrageFaultException"/>
+            </wsdl:fault>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="AnfragenServiceHttpBinding" type="ns:AnfragenServicePortType">
+        <http:binding verb="POST"/>
+        <wsdl:operation name="getVersion">
+            <http:operation location="getVersion"/>
+            <wsdl:input>
+                <mime:content type="application/xml" part="parameters"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="application/xml" part="parameters"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="anfrage">
+            <http:operation location="anfrage"/>
+            <wsdl:input>
+                <mime:content type="application/xml" part="parameters"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="application/xml" part="parameters"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="AnfragenService">
+        <wsdl:port name="AnfragenServiceHttpSoap11Endpoint" binding="ns:AnfragenServiceSoap11Binding">
+            <soap:address location="https://api.boniversum.com/bonima/soap/v1/report.AnfragenServiceHttpSoap11Endpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="AnfragenServiceHttpsSoap11Endpoint" binding="ns:AnfragenServiceSoap11Binding">
+            <soap:address location="https://api.boniversum.com/bonima/soap/v1/report.AnfragenServiceHttpsSoap11Endpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="AnfragenServiceHttpsSoap12Endpoint" binding="ns:AnfragenServiceSoap12Binding">
+            <soap12:address location="https://api.boniversum.com/bonima/soap/v1/report.AnfragenServiceHttpsSoap12Endpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="AnfragenServiceHttpSoap12Endpoint" binding="ns:AnfragenServiceSoap12Binding">
+            <soap12:address location="https://api.boniversum.com/bonima/soap/v1/report.AnfragenServiceHttpSoap12Endpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="AnfragenServiceHttpsEndpoint" binding="ns:AnfragenServiceHttpBinding">
+            <http:address location="https://api.boniversum.com/bonima/soap/v1/report.AnfragenServiceHttpsEndpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="AnfragenServiceHttpEndpoint" binding="ns:AnfragenServiceHttpBinding">
+            <http:address location="https://api.boniversum.com/bonima/soap/v1/report.AnfragenServiceHttpEndpoint/"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

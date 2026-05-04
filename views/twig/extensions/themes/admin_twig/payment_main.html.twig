@@ -1,0 +1,12 @@
+{% extends "payment_main.html.twig" %}
+
+{% block admin_payment_main_form %}
+    <tr>
+        <td colspan="2">
+            <div style="background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: .5rem 0.75rem; font-size: 0.7rem; border-radius: .25rem">
+                {{ translate({ ident: "D3_BONIMASCORE_PAYMENTS_FURTHERRESTRICTIONS" }) }}
+            </div>
+        </td>
+    </tr>
+    {{ parent() }}
+{% endblock %}

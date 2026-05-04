@@ -1,0 +1,18 @@
+{% set user = oView.getUser() %}
+
+{% block d3_bonimascore_mandatory_firstname %}
+    <div class="row">
+        <label class="req control-label col-12 col-lg-12 text-md-left text-lg-right" for="oxFName_{{ sPaymentID }}">{{ translate({ ident: "FIRST_NAME" }) }}</label>
+        <div class="col-12 col-lg-9">
+            <input
+                id="oxFName_{{ sPaymentID }}"
+                class="oxfname form-control"
+                name="d3bonimascore_{{ sPaymentID }}_oxfname"
+                type="text"
+                maxlength="255"
+                value="{% if user.getFieldData('oxfname') %}{{ user.getFieldData('oxfname') }}{% endif %}"
+                {% if oView.isFieldRequired("oxuser__oxfname") %} required=""{% endif %}
+            >
+        </div>
+    </div>
+{% endblock %}

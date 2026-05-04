@@ -1,0 +1,23 @@
+{% set birthday = oView.d3GetUserBirthdate() %}
+
+<div class="row">
+    <label class="req control-label col-12 col-lg-12 text-md-left text-lg-right" for="oxDay_{{ sPaymentID }}">{{ translate({ ident: "BIRTHDATE" }) }}</label>
+    <div class="col-3 col-lg-3">
+        <input id="oxDay_{{ sPaymentID }}" class="oxDay form-control" name="d3bonimascore_{{ sPaymentID }}_oxbirthdate[day]" type="text" maxlength="2" value="{% if birthday.day > 0 %}{{ birthday.day }}{% endif %}" placeholder="{{ translate({ ident: "DAY" }) }}"{% if oView.isFieldRequired("oxuser__oxbirthdate") %} required=""{% endif %}>
+    </div>
+    <label for="oxMonth_{{ sPaymentID }}" class="req control-label {# flow #}col-xs-12 {# wave #}col-12 col-lg-3 text-md-left text-lg-right" style="position: absolute; left: -9999em">{{ translate({ ident: "BIRTHDATE" }) }} {{ translate({ ident: "MONTH" }) }}</label>
+    <div class="col-6 col-lg-3">
+        <select id="oxMonth_{{ sPaymentID }}" class="oxMonth form-control selectpicker" name="d3bonimascore_{{ sPaymentID }}_oxbirthdate[month]"{% if oView.isFieldRequired("oxuser__oxbirthdate") %} required=""{% endif %}>
+            <option value="" label="-">-</option>
+                {% for month in 0..11 %}
+                    <option value="{{ loop.index }}" label="{{ translate({ ident: "MONTH_NAME_"|cat(loop.index) }) }}" {% if birthday.month == loop.index %} selected="selected" {% endif %}>
+                        {{ translate({ ident: "MONTH_NAME_"|cat(loop.index) }) }}
+                    </option>
+                {% endfor %}
+        </select>
+    </div>
+    <label class="req control-label col-12 col-lg-3 text-md-left text-lg-right" for="oxYear_{{ sPaymentID }}" style="position: absolute; left: -9999em">{{ translate({ ident: "BIRTHDATE" }) }} {{ translate({ ident: "YEAR" }) }}</label>
+    <div class="col-3 col-lg-3">
+        <input id="oxYear_{{ sPaymentID }}" class="oxYear form-control" name="d3bonimascore_{{ sPaymentID }}_oxbirthdate[year]" type="text" maxlength="4" value="{% if birthday.year > 0 %}{{ birthday.year }}{% endif %}" placeholder="{{ translate({ ident: "YEAR" }) }}"{% if oView.isFieldRequired("oxuser__oxbirthdate") %} required=""{% endif %}>
+    </div>
+</div>

@@ -1,0 +1,262 @@
+{% include "headitem.html.twig" with {title: "GENERAL_ADMIN_TITLE"|translate} %}
+
+<form name="transfer" id="transfer" action="{{ oViewConf.getSelfLink() }}" method="post">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+</form>
+
+{% d3modcfgcheck modid="d3bonimascore" %}{% endd3modcfgcheck %}
+
+{% set aAdresse = oView.getBonimaResponseAddress() %}
+{% set aPerson = oView.getBonimaResponsePerson() %}
+{% set aStatus = oView.getBonimaResponseValidationStatus() %}
+{% set aIdent = oView.getBonimaResponsePersonIdentification() %}
+{% set aDetails = oView.getBonimaResponseTaskDetails() %}
+{% set sNextCheckDatetime = oView.getNextBonimaCheckDatetime() %}
+{% set oBonimaConfig = oView.getBonimaScoreConfig() %}
+
+<form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink() }}" method="post">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName() }}">
+    <input type="hidden" name="fnc" value="">
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+
+
+    <table cellspacing="0" cellpadding="0" border="0" width="98%">
+        <tr>
+            <!-- Anfang linke Seite -->
+            <td valign="top" class="edittext" align="left" width="50%">
+                {% if false == oBonimaConfig %}
+                    {{ translate({ ident: "D3_BONIMASCORE_USER_NOTING_FOUND" }) }}
+                {% else %}
+                    <table cellspacing="0" cellpadding="0" border="0">
+                        <tr>
+                            <td class="edittext">
+                                {{ translate({ ident: "D3_BONIMASCORE_USER_TITLE" }) }}:
+                            </td>
+                        </tr>
+                        <tr>
+                            <td valign="top" width="100%">
+                                <table cellspacing="0" cellpadding="0" border="0">
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="identifizierung">{{ translate({ ident: "D3_BONIMASCORE_USER_PERSON_STATUS" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" id="identifizierung" class="editinput" size="60" value="{{ aIdent.identifizierung.value }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="existenz">{{ translate({ ident: "D3_BONIMASCORE_USER_PERSON_EXIST" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" size="10" id="existenz" value="{% if aIdent.existenz == "true" %}ja{% else %}nein{% endif %}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="status">{{ translate({ ident: "D3_BONIMASCORE_USER_ADRESS_STATUS" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" id="status" class="editinput" size="60" value="{{ aStatus.value }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="date">{{ translate({ ident: "D3_BONIMASCORE_USER_CHECKTIME" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="date" size="37" value="{{ aDetails.datum }}, {{ aDetails.uhrzeit }} Uhr" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            {{ translate({ ident: "D3_BONIMASCORE_USER_NEXTCHECK" }) }}
+                                        </td>
+                                        <td class="edittext">
+                                            &nbsp;{{ translate({ ident: "D3_BONIMASCORE_USER_NEXTCHECK_FROM" }) }} {{ sNextCheckDatetime|date_format("%d.%m.%Y, %H:%M") }} {{ translate({ ident: "D3_BONIMASCORE_USER_HOUR" }) }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext" colspan="2">
+                                            <hr>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext" colspan="2">
+                                            {{ translate({ ident: "D3_BONIMASCORE_USER_ADRRESSTITLE" }) }}:
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="anrede">{{ translate({ ident: "GENERAL_BILLSAL" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="anrede" size="10" value="{{ aPerson.anrede.value }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="prename">{{ translate({ ident: "GENERAL_NAME" }) }}</label>
+                                            <label for="name" style="position: absolute; left: -9999em">{{ translate({ ident: "GENERAL_NAME" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" id="prename" class="editinput" size="16" value="{{ aPerson.vorname }}" readonly disabled>
+                                            <input type="text" class="editinput" id="name" size="16" value="{{ aPerson.name }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="birthdate">{{ translate({ ident: "GENERAL_BIRTHDATE" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" size="37" id="birthdate" value="{{ aPerson.geburtsdatum }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="street">{{ translate({ ident: "GENERAL_STREETNUM" }) }}</label>
+                                            <label for="streetno" style="position: absolute; left: -9999em">{{ translate({ ident: "GENERAL_STREETNUM" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="street" size="28" value="{{ aAdresse.strasse }}" readonly disabled>
+                                            <input type="text" class="editinput" id="streetno" size="5" value="{{ aAdresse.hausnummer }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="ort">{{ translate({ ident: "GENERAL_ZIPCITY" }) }}</label>
+                                            <label for="zip" style="position: absolute; left: -9999em">{{ translate({ ident: "GENERAL_ZIPCITY" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="zip" size="5" value="{{ aAdresse.plz }}" readonly disabled>
+                                            <input type="text" class="editinput" id="ort" size="28" value="{{ aAdresse.ort }}" readonly disabled>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="land">{{ translate({ ident: "GENERAL_COUNTRY" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="land" size="5" value="{{ aAdresse.laenderkennzeichen }}" readonly disabled>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                {% endif %}
+            </td>
+            <!-- Anfang rechte Seite -->
+            <td valign="top" class="edittext" align="left" width="50%">
+                <table cellspacing="0" cellpadding="0" border="0">
+                    <tr>
+                        <td valign="top" width="100%">
+                            <table cellspacing="0" cellpadding="0" border="0">
+                                {% if aAdresse %}
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="scorevalue">{{ translate({ ident: "D3_BONIMASCORE_USER_SCOREVALUE" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="scorevalue" size="37" value="{{ oView.getBonimaScoreValue(true) }} ({{ aDetails.scores.score.scoreTyp.value }}) {% if oView.getBonimaScoreValue() != oView.getBonimaScoreValue(true) %} -> {{ oView.getBonimaScoreValue() }} ({{ translate({ ident: "D3_BONIMASCORE_ADMIN_TREATED" }) }}){% endif %}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="scoreclass">{{ translate({ ident: "D3_BONIMASCORE_USER_SCORECLASS" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="scoreclass" size="37" value="{{ oBonimaConfig.getFieldData('scoreclass') }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="creditlimit">{{ translate({ ident: "D3_BONIMASCORE_USER_SCORECREDITLIMIT" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="creditlimit" size="37" value="{{ oBonimaConfig.getFieldData('creditlimit') }}" readonly disabled>
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                                {% if oView.hasPremiumOption() %}
+                                    <tr>
+                                        <td class="edittext">
+                                            <strong><label for="usercreditlimit">{{ translate({ ident: "D3_BONIMASCORE_USER_SCOREUSERCREDITLIMIT" }) }}</label></strong>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="usercreditlimit" size="37" name="editval[oxuser__d3bonimascorecreditlimit]" value="{{ edit.getFieldData('d3bonimascorecreditlimit') }}" {{ readonly }}>
+                                            {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_USER_SCOREUSERCREDITLIMIT_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_USER_SCOREUSERCREDITLIMIT_DESC")} %}
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="usercreditlimit">{{ translate({ ident: "D3_BONIMASCORE_USER_SCOREUSERCREDITLIMIT" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input type="text" class="editinput" id="usercreditlimit" size="37" name="editval[oxuser__d3bonimascorecreditlimit]" value="{{ edit.getFieldData('d3bonimascorecreditlimit') }}" disabled>
+                                            {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_USER_SCOREUSERCREDITLIMIT_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_USER_SCOREUSERCREDITLIMIT_DESC")} %}
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                                {% if oView.hasPremiumOption() %}
+                                    <tr>
+                                        <td class="edittext">
+                                            <strong><label for="d3bonimacheckthreshold">{{ translate({ ident: "D3_BONIMASCORE_CHECKBASKETVALUE_THRESHOLD" }) }}</label></strong>
+                                        </td>
+                                        <td class="edittext">
+                                            <input class="edittext" type="text" size="37" name="editval[oxuser__d3bonimacheckthreshold]" id="d3bonimacheckthreshold" value="{{ edit.getFieldData('d3bonimacheckthreshold') }}" {{ readonly }}>
+                                            {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_CHECKBASKETVALUE_THRESHOLD_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_CHECKBASKETVALUE_THRESHOLD_DESC")} %}
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td class="edittext">
+                                            <label for="d3bonimacheckthreshold">{{ translate({ ident: "D3_BONIMASCORE_CHECKBASKETVALUE_THRESHOLD" }) }}</label>
+                                        </td>
+                                        <td class="edittext">
+                                            <input class="edittext" type="text" size="37" name="editval[oxuser__d3bonimacheckthreshold]" id="d3bonimacheckthreshold" value="{{ edit.getFieldData('d3bonimacheckthreshold') }}" disabled>
+                                            {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_CHECKBASKETVALUE_THRESHOLD_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_CHECKBASKETVALUE_THRESHOLD_DESC")} %}
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                                <tr>
+                                    <td class="edittext" width="90">
+                                        <label for="d3bonimadonttreat" style="{% if oView.hasPremiumOption() %}font-weight: bold;{% endif %}">{{ translate({ ident: "D3_BONIMASCORE_EXCLUDEFROMTREATMENT" }) }}</label>
+                                    </td>
+                                    <td class="edittext">
+                                        <input type="hidden" name="editval[oxuser__d3bonimadonttreat]" value="0">
+                                        <input class="edittext" type="checkbox" id="d3bonimadonttreat" name="editval[oxuser__d3bonimadonttreat]" value="1" {% if edit.getFieldData('d3bonimadonttreat') %}checked="checked"{% endif %} {% if oView.hasPremiumOption() %}{{ readonly }}{% else %}disabled{% endif %}>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="edittext" width="90">
+                                        <label for="d3bonimadontcheck" style="{% if oView.hasPremiumOption() %}font-weight: bold;{% endif %}">{{ translate({ ident: "D3_BONIMASCORE_EXCLUDEFROMCHECK" }) }}</label>
+                                    </td>
+                                    <td class="edittext">
+                                        <input type="hidden" name="editval[oxuser__d3bonimadontcheck]" value="0">
+                                        <input class="edittext" type="checkbox" id="d3bonimadontcheck" name="editval[oxuser__d3bonimadontcheck]" value="1" {% if edit.getFieldData('d3bonimadontcheck') %}checked="checked"{% endif %} {% if oView.hasPremiumOption() %}{{ readonly }}{% else %}disabled{% endif %}>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="edittext">
+                                    </td>
+                                    <td class="edittext"><br>
+                                        <input type="submit" class="edittext" name="save" value="{{ translate({ ident: "GENERAL_SAVE" }) }}" onClick="document.myedit.fnc.value='save'" {{ readonly }}>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</form>
+
+{% include "bottomitem.html.twig" %}

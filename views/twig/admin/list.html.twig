@@ -1,0 +1,40 @@
+{% include "headitem.html.twig" with {title: "GENERAL_ADMIN_TITLE"|translate, box: "list"} %}
+{% set where = oView.getListFilter() %}
+
+{% if readonly %}
+    {% set readonly = "readonly disabled" %}
+    {% else %}
+    {% set readonly = "" %}
+    {% endif %}
+
+<script type="text/javascript">
+    <!--
+    window.onload = function ()
+    {
+        top.reloadEditFrame();
+        {% if updatelist == 1 %}
+            top.oxid.admin.updateList('{{ oxid }}');
+        {% endif %}
+    }
+    //-->
+</script>
+<div id="liste">
+    <form name="search" id="search" action="{{ oViewConf.getSelfLink() }}" method="post">
+        {% include "_formparams.html.twig" with {cl: "d3bonimascore_config_list", lstrt: lstrt, actedit: actedit, oxid: oxid, fnc: "", language: actlang, editlanguage: actlang} %}
+    </form>
+</div>
+
+{% include "pagetabsnippet.html.twig" %}
+
+
+<script type="text/javascript">
+    if (parent.parent)
+    {   parent.parent.sShopTitle   = "{{ actshopobj.oxshops__oxname.getRawValue()|addslashes }}";
+        parent.parent.sMenuItem    = "{{ translate({ ident: "CONTENT_LIST_MENUITEM" }) }}";
+        parent.parent.sMenuSubItem = "{{ translate({ ident: "CONTENT_LIST_MENUSUBITEM" }) }}";
+        parent.parent.sWorkArea    = "{{ _act }}";
+        parent.parent.setTitle();
+    }
+</script>
+</body>
+</html>

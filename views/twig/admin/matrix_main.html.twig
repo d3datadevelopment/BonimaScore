@@ -1,0 +1,127 @@
+{% include "headitem.html.twig" with {title: "GENERAL_ADMIN_TITLE"|translate} %}
+<link rel="stylesheet" type="text/css" href="{{ oViewConf.getModuleUrl('d3bonimascore', 'out/Css/admin_bonimascore.css') }}" />
+
+<script type="text/javascript">
+    <!--
+    function editThis( sID )
+    {
+        let oTransfer = top.basefrm.edit.document.getElementById( "transfer" );
+        oTransfer.oxid.value = sID;
+        oTransfer.cl.value = top.basefrm.list.sDefClass;
+
+        //forcing edit frame to reload after submit
+        top.forceReloadingEditFrame();
+
+        let oSearch = top.basefrm.list.document.getElementById( "search" );
+        oSearch.oxid.value = sID;
+        oSearch.actedit.value = 0;
+        oSearch.submit();
+    }
+    {% if not oxparentid %}
+        window.onload = function ()
+        {
+            {% if updatelist == 1 %}
+            top.oxid.admin.updateList('{{ oxid }}');
+            {% endif %}
+            let oField = top.oxid.admin.getLockTarget();
+            oField.onchange = oField.onkeyup = oField.onmouseout = top.oxid.admin.unlockSave;
+        }
+    {% endif %}
+    //-->
+</script>
+
+{% if readonly %}
+    {% set readonly = "readonly disabled" %}
+{% else %}
+    {% set readonly = "" %}
+{% endif %}
+
+<form name="transfer" id="transfer" action="{{ oViewConf.getSelfLink() }}" method="post">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+    <input type="hidden" name="oxidCopy" value="{{ oxid }}">
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName()|raw }}">
+    <input type="hidden" name="editlanguage" value="{{ editlanguage }}">
+</form>
+
+{% capture name = "tableHeadline" %}
+    <tr class="headings">
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_ADDRVAL' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_ADDRVAL_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_ADDRVAL_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_PERSIDENT' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_PERSIDENT_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_PERSIDENT_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SCORECLASS' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_SCORECLASS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_SCORECLASS_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SCOREFROM' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_SCOREFROM_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_SCOREFROM_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SCORETO' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_SCORETO_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_SCORETO_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_NEGPOS' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_NEGPOS_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_NEGPOS_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_PAYMENTTYPE' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_PAYMENTTYPE_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_PAYMENTTYPE_DESC")} %}</th>
+        <th>{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_CREDITLIMIT' }) }} {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_CREDITLIMIT_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_CREDITLIMIT_DESC")} %}</th>
+    </tr>
+{% endcapture %}
+
+<form name="myedit" id="myedit" action="{{ oViewConf.getSelfLink() }}" method="post" style="padding: 0; margin: 0; height:0;" enctype="multipart/form-data">
+    {{ oViewConf.getHiddenSid()|raw }}
+    <input type="hidden" name="cl" value="{{ oViewConf.getActiveClassName()|raw }}">
+    <input type="hidden" name="fnc" value="">
+    <input type="hidden" name="oxid" value="{{ oxid }}">
+    <div class="d3Info">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_MATRIXINFO' }) }}</div>
+    <table cellspacing="0" class="d3bonimascore">
+        <tbody>
+
+            <tr>
+                <td colspan="8" align="right" style="border:0">
+                    <input onclick="document.myedit.fnc.value='save';" type="submit" value="{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SAVE' }) }}" />
+                </td>
+            </tr>
+
+            {% for sConfigId, oConfig in oView.d3GetConfigOptions() %}
+                {% set hash = oConfig.getFieldData('addressreturncode')|cat(oConfig.getFieldData('identreturncode')) %}
+                {% if hash != formerHash %}
+                    {{ smarty.capture.tableHeadline }}
+                    {% set formerHash = hash %}
+                {% endif %}
+                <tr class="even pointer" id="1" style="vertical-align:middle;background:{{ smarty_cycle(["#F6F6F6", "#FFFFFF"]) }}">
+                    <td>
+                        {{ translate({ ident: 'D3_BONIMASCORE_ADMIN_'|cat(oConfig.getFieldData('addressreturncode')) }) }}
+                    </td>
+                    <td>
+                        {{ translate({ ident: 'D3_BONIMASCORE_ADMIN_IDENTIFICATION'|cat(oConfig.getFieldData('identreturncode')) }) }}
+                    </td>
+                    <td>{{ oConfig.getFieldData('scoreclass') }}</td>
+                    {% if oConfig.getFieldData('scoreconfigurable') %}
+                        <td>
+                            <label for="{{ sConfigId }}_scorefrom" style="position: absolute; left: -9999em">{{ translate({ ident: "D3_BONIMASCORE_ADMIN_SCOREFROM" }) }}</label>
+                            <input type="text" id="{{ sConfigId }}_scorefrom" name="config[{{ sConfigId }}][scorefrom]" value="{{ oConfig.getFieldData('scorefrom')|number_format }}" />
+                        </td>
+                        <td>
+                            <label for="{{ sConfigId }}_scoreto" style="position: absolute; left: -9999em">{{ translate({ ident: "D3_BONIMASCORE_ADMIN_SCORETO" }) }}</label>
+                            <input type="text" id="{{ sConfigId }}_scoreto" name="config[{{ sConfigId }}][scoreto]" value="{{ oConfig.getFieldData('scoreto')|number_format }}" />
+                        </td>
+                    {% else %}
+                        <td align="center" colspan="2">{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SCORE_'|cat(oConfig.getFieldData('scoreclass')) }) }}</td>
+                    {% endif %}
+                    <td align="center">
+                        {% if oConfig.getFieldData('negativeprobability') %}
+                            {{ oConfig.getFieldData('negativeprobability')|number_format(2, ',', '.') }}%
+                        {% endif %}
+                    </td>
+
+                    <td class="paymentcell">
+                        {% include '@d3bonimascore/admin/main.payment_box.inc.html.twig' with {oPaymentList: oView.d3GetPaymentList(), sConfigId: sConfigId, aSelectedPayments: oConfig.d3GetPayments()} %}
+                    </td>
+                    <td>
+                        <label for="{{ sConfigId }}_creditlimit" style="position: absolute; left: -9999em">{{ translate({ ident: "D3_BONIMASCORE_ADMIN_CREDITLIMIT" }) }}</label>
+                        <input type="text" id="{{ sConfigId }}_creditlimit" name="config[{{ sConfigId }}][creditlimit]" value="{{ oConfig.getFieldData('creditlimit')|number_format }}" />
+                        {% include "inputhelp.html.twig" with {'sHelpId': help_id("D3_BONIMASCORE_ADMIN_CREDITLIMIT_DESC"), 'sHelpText': help_text("D3_BONIMASCORE_ADMIN_CREDITLIMIT_DESC")} %}
+                    </td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="8" align="right" style="border:0">
+                    <input onclick="document.myedit.fnc.value='save';" type="submit" value="{{ translate({ ident: 'D3_BONIMASCORE_ADMIN_SAVE' }) }}" />
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+
+{% include "bottomnaviitem.html.twig" %}
+{% include "bottomitem.html.twig" %}
